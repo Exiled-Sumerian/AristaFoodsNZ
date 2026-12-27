@@ -98,7 +98,7 @@
   .hero{
     position:relative;z-index:1;
     background:linear-gradient(160deg, #0E0800 0%, #1F1200 45%, #2E1C06 100%);
-    padding:7rem 2rem 5.5rem;
+    padding:3.5rem 2rem 2.75rem;
     text-align:center;
     overflow:hidden;
   }
@@ -114,7 +114,7 @@
   }
   .hero h1{
     font-family:'Cormorant Garamond',serif;
-    font-size:clamp(3rem,7vw,5.5rem);font-weight:300;
+    font-size:clamp(2.8rem,5.4vw,4.6rem);font-weight:300;
     line-height:1.05;color:var(--white);
     margin-bottom:1.4rem;
     opacity:0;animation:up 0.8s 0.25s ease forwards;
@@ -123,7 +123,7 @@
   .hero-body{
     font-size:1rem;font-weight:300;line-height:1.75;
     color:rgba(255,255,255,0.6);
-    max-width:560px;margin:0 auto 2.5rem;
+    max-width:600px;margin:0 auto 2rem;
     opacity:0;animation:up 0.8s 0.4s ease forwards;
   }
   .hero-pills{
@@ -137,27 +137,14 @@
     border:1px solid rgba(196,154,40,0.3);
     padding:0.32rem 0.9rem;border-radius:2px;
   }
-  .hero-scroll{
-    position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
-    opacity:0;animation:up 0.8s 0.9s ease forwards;
-  }
-  .hero-scroll span{
-    font-size:0.62rem;letter-spacing:0.2em;text-transform:uppercase;
-    color:rgba(255,255,255,0.55);display:block;text-align:center;margin-bottom:0.4rem;
-  }
-  .hero-scroll-line{
-    width:1px;height:32px;background:rgba(196,154,40,0.4);
-    margin:0 auto;animation:pulse-line 2s ease infinite;
-  }
   @keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
-  @keyframes pulse-line{0%,100%{opacity:0.3}50%{opacity:1}}
 
   /* ── UMF SCALE ── */
   .umf-scale{
     position:relative;z-index:1;
     background:#0E0800;
     border-bottom:1px solid var(--border);
-    padding:1.2rem 2rem;
+    padding:0.8rem 2rem;
     display:flex;align-items:center;justify-content:flex-start;
     gap:0;overflow-x:auto;
     scrollbar-width:none;
@@ -509,6 +496,8 @@
     max-width:560px;margin:0 auto;
   }
   .range-head + .filter-bar{padding-top:1.5rem;}
+  .range-head--first{padding-top:2.25rem;}
+  .range-head--first + .filter-bar{padding-top:1rem;padding-bottom:1.25rem;}
 
   /* ── SNAP PACK GRID ── */
   .grid-wrap.grid-snap{
@@ -623,7 +612,7 @@
     .filter-tabs{flex-wrap:wrap;gap:0.4rem;}
     .ftab{font-size:0.7rem;padding:0.5rem 0.85rem;}
     .filter-lbl{white-space:nowrap;}
-    .hero{padding:5rem 1.25rem 4rem}
+    .hero{padding:4rem 1.25rem 3rem}
     .trust{gap:1.5rem;flex-wrap:wrap;}
     .trust-item{min-width:120px;}
   }
@@ -631,10 +620,6 @@
     .hero h1{font-size:2.6rem}
     .nav-name{font-size:1.25rem;}
     .nav-sub{display:none;}
-  }
-  @media(max-width:768px){
-    .hero-scroll{display:none;}
-    .hero{padding-bottom:4rem;}
   }
 
   @media(max-width:768px){
@@ -664,7 +649,7 @@
   /* Respect reduced-motion settings: show content without entrance animations */
   @media (prefers-reduced-motion: reduce){
     html{scroll-behavior:auto;}
-    .hero-eyebrow,.hero h1,.hero-body,.hero-pills,.hero-scroll,.card{animation:none !important;opacity:1 !important;}
+    .hero-eyebrow,.hero h1,.hero-body,.hero-pills,.card{animation:none !important;opacity:1 !important;}
     .card:hover,.card:hover .card-img img{transform:none;}
   }
 
@@ -708,10 +693,6 @@
     <span class="hero-pill">Lab Tested Every Batch</span>
     <span class="hero-pill">No Additives</span>
   </div>
-  <div class="hero-scroll">
-    <span>Explore</span>
-    <div class="hero-scroll-line"></div>
-  </div>
 </section>
 
 <!-- UMF SCALE -->
@@ -727,7 +708,7 @@
 </div>
 
 <!-- JARS -->
-<div class="range-head" id="jars">
+<div class="range-head range-head--first" id="jars">
   <span class="range-eyebrow">UMF™ Certified</span>
   <h2>Mānuka Honey <em>Jars</em></h2>
 </div>
@@ -763,7 +744,7 @@
 <section class="kapai" id="ka-pai" aria-labelledby="kapaiTitle">
   <div class="kapai-intro">
     <figure class="kapai-figure">
-      <img src="kapai-studio.jpg" width="900" height="1200" loading="lazy"
+      <img src="kapai-studio.webp" width="900" height="1200" loading="lazy"
            alt="Ka Pai Mānuka Honey Water bottle with its clear patented cap, which keeps the honey separate from the water until you drink">
     </figure>
     <div class="kapai-copy">
@@ -794,7 +775,7 @@
     </div>
     <figure class="kapai-video">
       <video id="kapaiVideo" controls muted loop playsinline preload="none"
-             width="720" height="1280" poster="kapai-video-poster.jpg"
+             width="720" height="1280" poster="kapai-video-poster.webp"
              aria-label="Silent video by the sea: honey is released from the cap into the bottle of water, mixed, then poured into a cup">
         <source src="kapai-honey-water.mp4" type="video/mp4">
       </video>
@@ -862,17 +843,17 @@
 
 <script>
 const IMGS = {
-  umf5_500g:  "5.png",
-  umf10_500g: "10.png",
-  umf15_250g: "15.png",
-  umf20_250g: "20.png",
-  umf25_250g: "25.png",
-  umf30_250g: "30.jpeg",
-  umf33_250g: "33.jpeg",
-  snap5:  "snap-5.jpg",
-  snap10: "snap-10.jpg",
-  snap15: "snap-15.jpg",
-  snap20: "snap-20.jpg",
+  umf5_500g:  "5.webp",
+  umf10_500g: "10.webp",
+  umf15_250g: "15.webp",
+  umf20_250g: "20.webp",
+  umf25_250g: "25.webp",
+  umf30_250g: "30.webp",
+  umf33_250g: "33.webp",
+  snap5:  "snap-5.webp",
+  snap10: "snap-10.webp",
+  snap15: "snap-15.webp",
+  snap20: "snap-20.webp",
 };
 
 const products = [
@@ -896,7 +877,7 @@ const products = [
     id:'umf15_250g', umf:'15+', category:'therapeutic',
     name:'UMF™ 15+ Mānuka Honey', size:'250g & 500g',
     tier:'High Activity', tierClass:'tier-high',
-    mgo:'MGO 514+ mg/kg', mgoPct:40,
+    mgo:'MGO 512+ mg/kg', mgoPct:40,
     desc:'High-activity Mānuka honey with strong natural antibacterial properties. Supports digestive health, throat comfort, oral hygiene, and skin wellness. Gently processed at low temperature.',
     benefits:['Gut Health','Oral Care','Skin','Throat'],
   },
@@ -904,7 +885,7 @@ const products = [
     id:'umf20_250g', umf:'20+', category:'therapeutic',
     name:'UMF™ 20+ Mānuka Honey', size:'250g',
     tier:'Restorative Wellness', tierClass:'tier-premium',
-    mgo:'MGO 829+ mg/kg', mgoPct:60,
+    mgo:'MGO 826+ mg/kg', mgoPct:60,
     desc:'Restorative Wellness Mānuka honey with exceptional antibacterial activity. Slow-heated below 40°C to preserve natural enzymes and crystals. Best taken on an empty stomach.',
     benefits:['Stomach Health','Digestive','Immunity','Topical Use'],
   },
@@ -940,7 +921,7 @@ function renderCards(list) {
   grid.innerHTML = list.map((p,i) => `
     <div class="card" id="jar-${p.umf.replace('+','')}" style="animation-delay:${i*0.08}s" data-cat="${p.category}">
       <div class="card-img">
-        <img src="${IMGS[p.id]}" alt="${p.name}" loading="lazy">
+        <img src="${IMGS[p.id]}" alt="${p.name}" loading="lazy" decoding="async">
         <div class="badge-umf">UMF™ ${p.umf}</div>
         <div class="badge-tier ${p.tierClass}">${p.tier}</div>
       </div>
@@ -990,8 +971,8 @@ const snapPacks = [
     id:'snap15', umf:'15+',
     name:'Arista UMF™ 15+ Mānuka Honey Snap Pack', size:'10 × 5g net',
     positioning:'High-Activity Gut & Wellness Support',
-    mgo:'MGO 514+ mg/kg', mgoPct:40,
-    desc:'UMF™ 15+ delivers MGO 514+ and represents a high-activity level of genuine New Zealand Mānuka honey. It is chosen by those seeking more concentrated Mānuka activity as part of a targeted wellness routine, particularly for digestive and gut wellbeing. With its rich natural character and convenient single-serve format, UMF™ 15+ is an easy way to incorporate premium Mānuka honey into your daily wellness ritual, wherever you are.',
+    mgo:'MGO 512+ mg/kg', mgoPct:40,
+    desc:'UMF™ 15+ delivers MGO 512+ and represents a high-activity level of genuine New Zealand Mānuka honey. It is chosen by those seeking more concentrated Mānuka activity as part of a targeted wellness routine, particularly for digestive and gut wellbeing. With its rich natural character and convenient single-serve format, UMF™ 15+ is an easy way to incorporate premium Mānuka honey into your daily wellness ritual, wherever you are.',
   },
   {
     id:'snap20', umf:'20+',
@@ -1101,5 +1082,6 @@ document.getElementById('mobileNav').querySelectorAll('a').forEach(a => {
   }
 })();
 </script>
+<!-- Visitor stats: Cloudflare Web Analytics (free, no cookies). Snippet goes here once the token is set up. -->
 </body>
 </html>
